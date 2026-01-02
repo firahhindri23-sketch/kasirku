@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplikasi Kasir</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #ffeef4;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        text-align: center;
+        color: #ff7aa2;
+    }
+
+    input, button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        font-size: 14px;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #ff9fc2;
+    }
+
+    button {
+        background: #ff9fc2;
+        color: white;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff7aa2;
+    }
+
+    table {
+        width: 100%;
+        margin-top: 20px;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+    }
+
+    th {
+        background: #ffd6e5;
+    }
+
+    .total {
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #ff5f8a;
+        text-align: right;
+    }
+
+    .hapus {
+        background: #ff6b6b;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🧾 Kasir Ku</h1>
+
+    <input type="text" id="nama" placeholder="Nama Produk">
+    <input type="number" id="harga" placeholder="Harga">
+    <input type="number" id="jumlah" placeholder="Jumlah">
+
+    <button onclick="tambah()">Tambah</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Produk</th>
+                <th>Harga</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="list"></tbody>
+    </table>
+
+    <div class="total">
+        Total Bayar: Rp <span id="total">0</span>
+    </div>
+</div>
+
+<script>
+    let totalBayar = 0;
+
+    function tambah() {
+        let nama = document.getElementById("nama").value;
+        let harga = parseInt(document.getElementById("harga").value);
+        let jumlah = parseInt(document.getElementById("jumlah").value);
+
+        if (!nama || !harga || !jumlah) {
+            alert("Isi semua data!");
+            return;
+        }
+
+        let total = harga * jumlah;
+        totalBayar += total;
+
+        let row = `
+            <tr>
+                <td>${nama}</td>
+                <td>Rp ${harga}</td>
+                <td>${jumlah}</td>
+                <td>Rp ${total}</td>
+                <td><button class="hapus" onclick="hapus(this, ${total})">X</button></td>
+            </tr>
+        `;
+
+        document.getElementById("list").innerHTML += row;
+        document.getElementById("total").innerText = totalBayar;
+
+        document.getElementById("nama").value = "";
+        document.getElementById("harga").value = "";
+        document.getElementById("jumlah").value = "";
+    }
+
+    function hapus(btn, total) {
+        btn.parentElement.parentElement.remove();
+        totalBayar -= total;
+        document.getElementById("total").innerText = totalBayar;
+    }
+</script>
+
+</body>
+</html>
